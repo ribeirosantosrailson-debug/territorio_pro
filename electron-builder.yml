@@ -1,0 +1,42 @@
+appId: com.territorio.pro
+productName: Território Pro
+directories:
+  output: release
+files:
+  - dist/renderer/**/*
+  - electron/**/*.cjs
+  - package.json
+  - node_modules/**/*
+  - '!node_modules/canvas/**'
+  - '!node_modules/@mapbox/**'
+asar: true
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: rpm
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Utility
+  icon: build/icon.png
+  maintainer: Território Pro
+  description: Território Pro - Editor de Cartão Territorial
+  desktop:
+    Name: Território Pro
+    Comment: Editor de Cartão Territorial
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Território Pro
